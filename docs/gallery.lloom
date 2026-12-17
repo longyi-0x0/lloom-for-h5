@@ -1,0 +1,173 @@
+import { CitySelect } from "../examples/react/CitySelect.lloom"
+import { Browse, Catalog, Color, Control, Notice, RegionPage } from "../node_modules/@lonyi/lloom-ui/docs/gallery.lloom"
+
+region H5Gallery (1200, 760) {
+  layer Overview {
+    Catalog nav (0, 0, 280, 760) { state: "All" }
+    Browse content (280, 0, 920, 760) { state: "All" }
+  }
+  layer Detail {
+    Catalog nav (0, 0, 280, 760) { state: "Full" }
+    RegionPage content (280, 0, 920, 760) { state: "Preview" }
+  }
+  layer Implementation {
+    Catalog nav (0, 0, 280, 760) { state: "Opened" }
+    PreviewPage content (280, 0, 920, 760) { state: "Implementation" }
+  }
+  layer Comparison {
+    Catalog nav (0, 0, 280, 760) { state: "Opened" }
+    PreviewPage content (280, 0, 920, 760) { state: "Comparison" }
+  }
+  layer Missing {
+    Catalog nav (0, 0, 280, 760) { state: "Opened" }
+    PreviewPage content (280, 0, 920, 760) { state: "Missing" }
+  }
+  layer RuntimeError {
+    Catalog nav (0, 0, 280, 760) { state: "Opened" }
+    PreviewPage content (280, 0, 920, 760) { state: "RuntimeError" }
+  }
+  layer Pending {
+    Catalog nav (0, 0, 280, 760) { state: "Opened" }
+    PreviewPage content (280, 0, 920, 760) { state: "Pending" }
+  }
+  layer Load {
+    Catalog nav (0, 0, 280, 760) { state: "Loading" }
+    HostMessage content (280, 0, 920, 760) { state: "Load" }
+  }
+  layer Empty {
+    Catalog nav (0, 0, 280, 760) { state: "Empty" }
+    HostMessage content (280, 0, 920, 760) { state: "Empty" }
+  }
+  layer Failed {
+    Catalog nav (0, 0, 280, 760) { state: "Empty" }
+    HostMessage content (280, 0, 920, 760) { state: "Failed" }
+  }
+  layer Issues {
+    Catalog nav (0, 0, 280, 760) { state: "Issues" }
+    Notice content (280, 0, 920, 760) { state: "Issues" }
+  }
+  layer Footer {
+    path divider "M20 690 H260" { stroke: #e2e5ef fill: none }
+    text project (22, 729) "react" { size: 13 color: #50576c }
+    Control refresh (140, 706, 120, 36) { label: "重新扫描" }
+  }
+  layer Narrow {
+    rect sheet (0, 0, 1200, 760) { fill: Color.Stage }
+    rect phone (405, 35, 390, 690) { fill: #ffffff radius: 16 }
+    NarrowComparison panes (421, 67, 358, 626)
+  }
+  state Overview "项目组件" { Overview Footer }
+  state Narrow "窄屏 · 对照内容区" { Narrow }
+  state Detail "设计预览" { Detail Footer }
+  state Implementation "城市选择器 · 实现" { Implementation Footer }
+  state Comparison "城市选择器 · 对照" { Comparison Footer }
+  state Missing "城市选择器 · 找不到导出" { Missing Footer }
+  state RuntimeError "城市选择器 · 运行失败" { RuntimeError Footer }
+  state Pending "城市选择器 · 正在加载" { Pending Footer }
+  state Loading "读取项目" { Load }
+  state Empty "没有组件" { Empty Footer }
+  state Failed "读取失败" { Failed }
+  state Diagnostics "扫描诊断" { Issues Footer }
+}
+
+region HostMessage (920, 760) {
+  layer Base {
+    rect surface (0, 0, 920, 760) { fill: #ffffff }
+    rect tile (432, 166, 56, 56) { radius: 16 fill: #efedff }
+  }
+  layer Loading {
+    path icon "M472 195 A12 12 0 1 0 460 206 M472 187 V195 H464" { stroke: Color.Accent strokeWidth: 2 fill: none }
+    text heading (460, 263) "正在扫描组件…" { size: 25 weight: 700 align: center color: Color.Heading }
+  }
+  layer NoItems {
+    rect icon (448, 182, 24, 24) { radius: 4 stroke: Color.Accent fill: none }
+    path grid "M460 182 V206 M448 194 H472" { stroke: Color.Accent fill: none }
+    text heading (460, 263) "画廊里还没有组件" { size: 25 weight: 700 align: center color: Color.Heading }
+    text hint (460, 295) "在 Region 前添加 @gallery，保存后自动刷新。" { size: 13 align: center color: Color.Muted }
+  }
+  layer Error {
+    path icon "M448 186 H457 L460 189 H472 V203 H448 Z" { stroke: Color.Accent strokeWidth: 2 fill: none }
+    text heading (460, 263) "无法读取项目" { size: 25 weight: 700 align: center color: Color.Heading }
+    text hint (460, 295) "请检查项目目录和开发服务器。" { size: 13 align: center color: Color.Muted }
+    Control retry (400, 318, 120, 36) { label: "重试" }
+  }
+  state Load { Base Loading }
+  state Empty { Base NoItems }
+  state Failed { Base Error }
+}
+
+region PreviewPage (920, 760) {
+  layer Base {
+    rect bg (0, 0, 920, 760) { fill: #ffffff }
+    text path (32, 35) "基础控件   /   城市选择器" { size: 13 color: Color.Muted }
+    text title (32, 74) "展开" { size: 25 weight: 700 color: Color.Heading }
+    Control copy (768, 35, 120, 36) { label: "复制链接" }
+    text preview (32, 122) "预览" { size: 14 color: Color.Muted }
+    text source (215, 122) "源码" { size: 14 color: Color.Muted }
+    path divider "M32 137 H888" { stroke: #e5e8f1 fill: none }
+  }
+  layer Live {
+    text active (93, 122) "实现" { size: 14 color: Color.Accent weight: 650 }
+    text compare (154, 122) "对照" { size: 14 color: Color.Muted }
+    path indicator "M93 136 H123" { stroke: Color.Accent strokeWidth: 2 fill: none }
+    text label (32, 172) "React" { size: 14 weight: 600 color: Color.Heading }
+    text size (888, 172) "240 × 40" { size: 13 align: end color: Color.Muted }
+    rect surface (32, 186, 856, 542) { fill: Color.Stage radius: 12 }
+  }
+  layer City {
+    CitySelect live (340, 369, 240, 40) { state: "Expanded" }
+  }
+  layer Both {
+    text inactive (93, 122) "实现" { size: 14 color: Color.Muted }
+    text active (154, 122) "对照" { size: 14 color: Color.Accent weight: 650 }
+    path indicator "M154 136 H184" { stroke: Color.Accent strokeWidth: 2 fill: none }
+    ComparisonPane design (32, 157, 420, 571) { label: "设计稿" }
+    ComparisonPane live (468, 157, 420, 571) { label: "React" }
+  }
+  layer Wait {
+    text pending (460, 460) "正在加载实现…" { size: 14 align: center color: Color.Muted }
+  }
+  layer Unbound {
+    text title (460, 410) "找不到组件导出" { size: 18 weight: 650 align: center color: Color.Heading }
+    text hint (460, 441) "./CitySelect.tsx 未导出 default" { size: 14 align: center color: Color.Muted }
+  }
+  layer Failed {
+    text title (460, 410) "实现运行失败" { size: 18 weight: 650 align: center color: Color.Heading }
+    text hint (460, 441) "无法构造当前状态" { size: 14 align: center color: Color.Muted }
+  }
+  layer Retry {
+    Control retry (400, 467, 120, 36) { label: "重试" }
+  }
+  state Implementation { Base Live City }
+  state Comparison { Base Both }
+  state Missing { Base Live Unbound Retry }
+  state RuntimeError { Base Live Failed Retry }
+  state Pending { Base Live Wait }
+}
+
+region ComparisonPane (420, 571) {
+  prop label = "设计稿"
+  layer Base {
+    text heading (0, 15) label { size: 14 weight: 600 color: Color.Heading }
+    text dimensions (420, 15) "240 × 40" { size: 13 align: end color: Color.Muted }
+    rect surface (0, 29, 420, 542) { fill: Color.Stage radius: 12 }
+    CitySelect select (90, 212, 240, 40) { state: "Expanded" }
+  }
+}
+
+region NarrowComparison "窄屏 · 对照内容区" (358, 626) {
+  layer Both {
+    NarrowPane design (0, 0, 358, 305) { label: "设计稿" }
+    NarrowPane live (0, 321, 358, 305) { label: "React" }
+  }
+}
+
+region NarrowPane (358, 305) {
+  prop label = "设计稿"
+  layer Base {
+    text heading (0, 15) label { size: 14 weight: 600 color: Color.Heading }
+    text dimensions (358, 15) "240 × 40" { size: 13 align: end color: Color.Muted }
+    rect surface (0, 29, 358, 276) { fill: Color.Stage radius: 12 }
+    CitySelect select (59, 79, 240, 40) { state: "Expanded" }
+  }
+}

@@ -1,0 +1,25 @@
+/// 从列表中选择一个城市。
+@gallery("基础控件")
+@implementation("react:./CitySelect.tsx#default")
+region CitySelect "城市选择器" (240, 40) {
+  layer Trigger {
+    rect field (1, 1, 238, 38) { radius: 9 fill: #ffffff stroke: #c9cde1 }
+    text current (16, 25) "上海" { size: 14 color: #191d31 }
+    path arrow "M209 17 l6 6 l6 -6" { fill: none stroke: #69728a strokeWidth: 1.6 }
+  }
+  layer Focus {
+    rect border (1, 1, 238, 38) { radius: 9 fill: none stroke: #604bef strokeWidth: 2 }
+  }
+  portal Menu "城市列表" (0, 48, 240, 128) {
+    rect surface (1, 1, 238, 126) { fill: #ffffff radius: 10 stroke: #d9ddef }
+    rect active (7, 46, 226, 36) { fill: #efedff radius: 6 }
+    text first (17, 31) "北京" { size: 14 color: #414962 }
+    text selected (17, 69) "上海" { size: 14 weight: 600 color: #604bef }
+    path check "M208 64 l5 5 l10 -11" { fill: none stroke: #604bef strokeWidth: 2 }
+    text last (17, 107) "广州" { size: 14 color: #414962 }
+  }
+  @args({"value":"上海","expanded":false})
+  state Default "收起" { Trigger }
+  @args({"value":"上海","expanded":true})
+  state Expanded "展开" { Trigger Focus Menu }
+}

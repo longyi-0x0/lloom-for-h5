@@ -1,0 +1,15 @@
+body { margin: 0; }
+#gallery { --lloom-gallery-height: 100dvh; }
+#gallery footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+  color: #50576c;
+}
+#gallery footer[hidden] { display: none; }
+#gallery footer span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gallery footer .control, #gallery .notice .control { min-width: 120px; font-size: 14px; }

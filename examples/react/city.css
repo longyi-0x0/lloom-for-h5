@@ -1,0 +1,22 @@
+.city, .cities {
+  box-sizing: border-box;
+  width: 240px;
+  border: 1px solid #c9cde1;
+  background: white;
+  border-radius: 9px;
+}
+.city, .cities button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  color: #191d31;
+  font: 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+.city { height: 40px; }
+.city[aria-expanded=true] { border: 2px solid #604bef; padding: 0 15px; }
+.cities { position: absolute; border-color: #d9ddef; padding: 7px 6px; display: grid; gap: 2px; }
+.cities button { height: 36px; background: transparent; padding: 0 10px; border: 0; border-radius: 6px; color: #414962; }
+.cities button:hover { background: #f3f5fc; }
+.cities button[aria-pressed=true] { background: #efedff; color: #604bef; font-weight: 600; }

@@ -1,0 +1,15 @@
+@gallery("基础控件")
+@implementation("react:./Button.tsx#Button")
+region Button "按钮" (120, 40) {
+  layer Base {
+    rect surface (0, 0, 120, 40) { fill: #604bef radius: 8 }
+    text label (60, 25) "确定" { size: 14 align: center color: #ffffff }
+  }
+  layer Mask {
+    rect mask (0, 0, 120, 40) { fill: #ffffff opacity: 0.5 radius: 8 }
+  }
+  @args({"children":"确定","disabled":false})
+  state Default "默认" { Base }
+  @args({"children":"确定","disabled":true})
+  state Disabled "禁用" { Base Mask }
+}

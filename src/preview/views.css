@@ -1,0 +1,25 @@
+.h5-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.h5-compare { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.h5-pane { display: grid; grid-template-rows: auto 1fr; gap: 8px; min-width: 0; }
+.h5-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.h5-heading strong { font-weight: 600; }
+.h5-surface {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 276px;
+  border-radius: 12px;
+  background: var(--stage);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.h5-surface > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.h5-surface > img { display: block; }
+.h5-pending { color: var(--muted); }
+.h5-error { display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
+.h5-error strong { font-size: 18px; }
+.h5-error .control { width: 120px; margin-top: 6px; }
