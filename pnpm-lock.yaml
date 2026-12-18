@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@lonyi/lloom-ui':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.3.5
+        version: 0.3.5
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -201,17 +201,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lonyi/lloom-core@0.4.0':
-    resolution: {integrity: sha512-NovlQR1E0GtQJa+WGaBhJpNiI6uwCPPz0+xySCdU4klblU1dWek8oCDWqgSISeOkLVL3/hUk5KScGvq3Nvt0fw==}
+  '@lonyi/lloom-core@0.10.0':
+    resolution: {integrity: sha512-tnYgdbVMxZ952nZMMkLDpyn9mvRhxUJkucp2UwjwW/jPOO7zrdnUcwTy225cI5O1531K7D8enUx1Y9pbja6BXQ==}
 
   '@lonyi/lloom-extension-api@0.3.1':
     resolution: {integrity: sha512-uDzewf5F8uJdrMdGHRCbOdM3PSdrVnDA2bYNhO782BgiGyBFKOg7sqN/M642icZi84yNaWgM+A1H4J9Lhard+Q==}
 
-  '@lonyi/lloom-renderer-svg@0.4.0':
-    resolution: {integrity: sha512-/YynZPXlaWwpRTOCvp7r5W9FCEqUtQodJbFRN4YT5A9Vm/i8fQGGlmffjsW6j1Bt4arIdaopTvSDqfdP6n20nQ==}
+  '@lonyi/lloom-renderer-svg@0.5.3':
+    resolution: {integrity: sha512-+zQtkEbpl7dNITV3XB1VfcO1BSEsrwcsdIofoXC8urDOEv3iomODnUJc9jz1DLvue75I0qQmuJeh29uppi5SGg==}
 
-  '@lonyi/lloom-ui@0.2.0':
-    resolution: {integrity: sha512-q1GQGe35LUmrO92/JlwaqDZcg3IZD3KpnIKGF/gKpHl5khb0GVkcijTkmWagiTpKhVCDt4GIiDWMTBHy+PKrHA==}
+  '@lonyi/lloom-ui@0.3.5':
+    resolution: {integrity: sha512-et7Ku2GJSOF+hVYCnhvkmY3219CJLq7PxFYvKUfkCS28jXNyQ8ABmVj+Sx59QtHc3fV0SLPklbNlf4X6MjrFag==}
 
   '@rollup/rollup-android-arm-eabi@4.71.1':
     resolution: {integrity: sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ==}
@@ -571,20 +571,20 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@lonyi/lloom-core@0.4.0':
+  '@lonyi/lloom-core@0.10.0':
     dependencies:
       '@lonyi/lloom-extension-api': 0.3.1
 
   '@lonyi/lloom-extension-api@0.3.1': {}
 
-  '@lonyi/lloom-renderer-svg@0.4.0':
+  '@lonyi/lloom-renderer-svg@0.5.3':
     dependencies:
-      '@lonyi/lloom-core': 0.4.0
+      '@lonyi/lloom-core': 0.10.0
 
-  '@lonyi/lloom-ui@0.2.0':
+  '@lonyi/lloom-ui@0.3.5':
     dependencies:
-      '@lonyi/lloom-core': 0.4.0
-      '@lonyi/lloom-renderer-svg': 0.4.0
+      '@lonyi/lloom-core': 0.10.0
+      '@lonyi/lloom-renderer-svg': 0.5.3
 
   '@rollup/rollup-android-arm-eabi@4.71.1':
     optional: true
